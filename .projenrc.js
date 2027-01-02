@@ -1,25 +1,27 @@
 const { awscdk } = require('projen');
 const { Stability } = require('projen/lib/cdk');
-const { UpgradeDependenciesSchedule } = require('projen/lib/javascript');
+const { NodePackageManager, UpgradeDependenciesSchedule } = require('projen/lib/javascript');
 
 const project = new awscdk.AwsCdkConstructLibrary({
   author: 'Stefan Freitag',
   authorAddress: 'stefan.freitag@udo.edu',
   authorOrganization: false,
-  cdkVersion: '2.272.0',
+  cdkVersion: '2.280.1',
+  constructsVersion: '10.8.1',
   defaultReleaseBranch: 'main',
   name: 'terraform-backend-s3-bucket',
+  packageManager: NodePackageManager.YARN_CLASSIC,
   description: 'Creates an S3 bucket and a DynamoDB table for Terraform state and lock management.',
   repositoryUrl:
     'https://github.com/stefanfreitag/terraform-backend-s3-bucket.git',
   codeCov: true,
-  jsiiVersion: '~5.9.0',
+  jsiiVersion: '~7.1.0',
   jestOptions: {
     jestVersion: '^29',
   },
   devDeps: [
-    '@aws-cdk/integ-tests-alpha@2.272.0-alpha.0',
-    '@aws-cdk/integ-runner@2.205.5',
+    '@aws-cdk/integ-tests-alpha@2.280.1-alpha.0',
+    '@aws-cdk/integ-runner@2.210.3',
     'cdk-nag@2.38.2',
     'ts-node',
   ],
@@ -44,7 +46,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
     module: 'terraform_backend_s3_bucket',
     distName: 'terraform-backend-s3-bucket',
   },
-  typescriptVersion: '~5.9.0',
+  typescriptVersion: '~6.0.0',
 });
 
 const common_exclude = ['.history/', '.dccache'];
