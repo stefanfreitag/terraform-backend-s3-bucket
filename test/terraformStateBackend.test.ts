@@ -121,7 +121,7 @@ describe('Bucket Configuration', () => {
     stack = new cdk.Stack(app, 'stack', {});
     backend = new TerraformStateBackend(stack, 'backend', {
       bucketName: '',
-      tableName: '',
+      tableName: 'tf-state-lock',
     });
   });
 
@@ -232,7 +232,7 @@ describe('DynamoDB Configuration', () => {
     stack = new cdk.Stack(app, 'stack', {});
     new TerraformStateBackend(stack, 'backend', {
       bucketName: '',
-      tableName: '',
+      tableName: 'tf-state-lock',
       tableDeletionProtection: true,
     });
   });
